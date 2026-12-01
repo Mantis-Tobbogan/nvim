@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-20",
+  "updated": "2026-12-01",
   "leader": "space",
   "description": "Canonical keymap spec shared by Neovim (LazyVim), VSCode (VSCodeVim) and Zed (native vim). Neovim is the source of truth; VSCode and Zed are ports. A null editor means that editor has no equivalent capability.",
   "key_notation": {
@@ -574,9 +574,26 @@
           },
           "zed": {
             "key": "g K",
-            "action": "editor::SignatureHelp"
+            "action": "editor::ShowSignatureHelp"
           },
           "conditional": true
+        },
+        {
+          "id": "lsp.signature.insert",
+          "keys": "ctrl-shift-i",
+          "action": "Parameter hints while typing (insert mode)",
+          "nvim": {
+            "key": "<C-S-i>",
+            "impl": "blink show_signature (insert); signature_help alias (normal)"
+          },
+          "vscode": {
+            "key": "ctrl+shift+i",
+            "command": "editor.action.triggerParameterHints"
+          },
+          "zed": {
+            "key": "ctrl-shift-i",
+            "action": "editor::ShowSignatureHelp"
+          }
         },
         {
           "id": "lsp.code_action",
@@ -982,6 +999,23 @@
           }
         },
         {
+          "id": "edit.comment.quick",
+          "keys": "ctrl-/",
+          "action": "Toggle comment (line / selection)",
+          "nvim": {
+            "key": "<C-/>",
+            "impl": "Comment.nvim toggle.linewise (n, x; <C-_> alias)"
+          },
+          "vscode": {
+            "key": "ctrl+/",
+            "command": "editor.action.commentLine"
+          },
+          "zed": {
+            "key": "ctrl-/",
+            "action": "editor::ToggleComments"
+          }
+        },
+        {
           "id": "edit.format",
           "keys": "space c f",
           "action": "Format buffer",
@@ -1096,7 +1130,8 @@
             "impl": "flash.nvim jump"
           },
           "vscode": null,
-          "zed": null
+          "zed": null,
+          "conditional": true
         },
         {
           "id": "edit.jump.ts",
@@ -1107,7 +1142,8 @@
             "impl": "flash.nvim treesitter"
           },
           "vscode": null,
-          "zed": null
+          "zed": null,
+          "conditional": true
         },
         {
           "id": "edit.yank.history",
@@ -1151,7 +1187,7 @@
           },
           "zed": {
             "key": "ctrl-shift-v",
-            "action": "editor::Paste"
+            "action": "markdown::OpenPreview"
           }
         }
       ]
@@ -1329,7 +1365,8 @@
           },
           "zed": {
             "key": "space s r",
-            "action": "search::Replace"
+            "action": "pane::DeploySearch",
+            "action_json": ["pane::DeploySearch", {"replace_enabled": true}]
           }
         }
       ]
@@ -1501,6 +1538,23 @@
       "name": "Terminal & tests",
       "maps": [
         {
+          "id": "terminal.toggle.quick",
+          "keys": "ctrl-`",
+          "action": "Toggle terminal (quick)",
+          "nvim": {
+            "key": "<C-`>",
+            "impl": "snacks terminal focus (root dir, n + t)"
+          },
+          "vscode": {
+            "key": "ctrl+`",
+            "command": "workbench.action.terminal.toggleTerminal"
+          },
+          "zed": {
+            "key": "ctrl-`",
+            "action": "terminal_panel::Toggle"
+          }
+        },
+        {
           "id": "terminal.toggle",
           "keys": "space f t",
           "action": "Toggle integrated terminal (project root)",
@@ -1514,7 +1568,7 @@
           },
           "zed": {
             "key": "space f t",
-            "action": "terminal::Toggle"
+            "action": "terminal_panel::Toggle"
           }
         },
         {
@@ -1531,7 +1585,7 @@
           },
           "zed": {
             "key": "space f T",
-            "action": "terminal::Toggle"
+            "action": "terminal_panel::Toggle"
           }
         },
         {

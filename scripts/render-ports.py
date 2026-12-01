@@ -92,8 +92,78 @@ def render_zed_bindings(entries: list[dict]) -> str:
         zd = entry.get("zed")
         if not zd:
             continue
-        lines.append(f'      "{zd["key"]}": "{zd["action"]}"')
+        # "action_json" renders a raw Zed action value (e.g. an action with a
+        # payload: ["pane::DeploySearch", {"replace_enabled": true}]); the
+        # plain "action" string is the common case.
+        value = json.dumps(zd["action_json"]) if "action_json" in zd else f'"{zd["action"]}"'
+        lines.append(f'      "{zd["key"]}": {value}')
     return ",\n".join(lines)
+
+
+def strip_trailing_commas(text: str) -> str:
+    """Remove commas whose next non-whitespace/non-comment token is } or ].
+
+    Unlike validate()'s strip_jsonc (which deletes comments too), this keeps
+    the file human-readable JSONC while making it strict-parse clean — VSCode
+    tolerates trailing commas, but there is no reason to ship them.
+    """
+    out = []
+    i, n = 0, len(text)
+    in_string = False
+
+    def next_significant(idx):
+        j = idx
+        while j < n:
+            ch = text[j]
+            if ch in " \t\r\n":
+                j += 1
+                continue
+            if text[j:j+2] == "//":
+                while j < n and text[j] != "\n":
+                    j += 1
+                continue
+            if text[j:j+2] == "/*":
+                end = text.find("*/", j + 2)
+                j = n if end == -1 else end + 2
+                continue
+            return text[j]
+        return ""
+
+    while i < n:
+        ch = text[i]
+        if in_string:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_string = False
+            i += 1
+            continue
+        if ch == '"':
+            in_string = True
+            out.append(ch)
+            i += 1
+            continue
+        if text[i:i+2] == "//":
+            while i < n and text[i] != "\n":
+                out.append(text[i])
+                i += 1
+            continue
+        if text[i:i+2] == "/*":
+            end = text.find("*/", i + 2)
+            end = n if end == -1 else end + 2
+            out.append(text[i:end])
+            i = end
+            continue
+        if ch == ",":
+            if next_significant(i + 1) in "}]":
+                i += 1  # drop the comma
+                continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def build(entries: list[dict]) -> dict[Path, str]:
@@ -101,7 +171,7 @@ def build(entries: list[dict]) -> dict[Path, str]:
     for name, (template, target) in TARGETS.items():
         text = template.read_text(encoding="utf-8")
         if name == "vscode-settings":
-            text = text.replace("__VIM_NORMAL__", render_vscode_bindings(entries))
+            text = strip_trailing_commas(text.replace("__VIM_NORMAL__", render_vscode_bindings(entries)))
         elif name == "zed-keymap":
             text = text.replace("__VIM_BINDINGS__", render_zed_bindings(entries))
         rendered[target] = text

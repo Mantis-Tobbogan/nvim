@@ -4,9 +4,9 @@ Generated from [`keymaps.json`](../keymaps.json) by `python3 scripts/render-pari
 
 **Canonical keymap spec shared by Neovim (LazyVim), VSCode (VSCodeVim) and Zed (native vim). Neovim is the source of truth; VSCode and Zed are ports. A null editor means that editor has no equivalent capability.**
 
-- spec version: `1` (updated 2026-10-20)
+- spec version: `1` (updated 2026-12-01)
 - leader: `space` in all three editors
-- mappings: 93
+- mappings: 96
 
 Legend: `—` = the editor has no equivalent capability; `(cond)` = the binding is registered lazily (LSP attach, buffer attach, filetype).
 
@@ -61,6 +61,7 @@ Legend: `—` = the editor has no equivalent capability; `(cond)` = the binding 
 | `g y` | Go to type definition | `gy` (cond) | `g y` | `g y` |
 | `K` | Hover documentation | `K` (cond) | `K` | `K` |
 | `g K` | Signature help | `gK` (cond) | `g K` | `g K` |
+| `ctrl-shift-i` | Parameter hints while typing (insert mode) | `<C-S-i>` | `ctrl+shift+i` | `ctrl-shift-i` |
 | `space c a` | Code action (quick fix) | `<leader>ca` (cond) | `space c a` | `space c a` |
 | `space c r` | Rename symbol | `<leader>cr` (cond) | `space c r` | `space c r` |
 | `] ]` | Next reference | `]]` | `] ]` | `] ]` |
@@ -99,6 +100,7 @@ Legend: `—` = the editor has no equivalent capability; `(cond)` = the binding 
 | Keys | Action | Neovim | VSCode | Zed |
 | --- | --- | --- | --- | --- |
 | `g c c` | Toggle comment on line | `gcc` | `g c c` | `g c c` |
+| `ctrl-/` | Toggle comment (line / selection) | `<C-/>` | `ctrl+/` | `ctrl-/` |
 | `space c f` | Format buffer | `<leader>cf` | `space c f` | `space c f` |
 | `g s a` | Add surrounding pair | `gsa` | — | — |
 | `g s d` | Delete surrounding pair | `gsd` | — | — |
@@ -107,8 +109,8 @@ Legend: `—` = the editor has no equivalent capability; `(cond)` = the binding 
 | `ctrl-x` | Decrement number under cursor | `<C-x>` | — | — |
 | `ctrl-n` | Add cursor below (multi-cursor) | `<C-n>` | `ctrl+n` | `ctrl-n` |
 | `ctrl-shift-n` | Add cursor above (multi-cursor) | `<C-Down>` | `ctrl+shift+n` | `ctrl-shift-n` |
-| `s` | Jump to visible text (flash) | `s` | — | — |
-| `S` | Jump to treesitter symbol (flash) | `S` | — | — |
+| `s` | Jump to visible text (flash) | `s` (cond) | — | — |
+| `S` | Jump to treesitter symbol (flash) | `S` (cond) | — | — |
 | `space p` | Paste from yank history | `<leader>p` | — | — |
 | `ctrl-c` | Copy to system clipboard | `<C-c>` | `ctrl+c` | `ctrl-c` |
 | `ctrl-shift-v` | Paste from system clipboard | `<C-S-v>` | `ctrl+shift+v` | `ctrl-shift-v` |
@@ -148,6 +150,7 @@ Legend: `—` = the editor has no equivalent capability; `(cond)` = the binding 
 
 | Keys | Action | Neovim | VSCode | Zed |
 | --- | --- | --- | --- | --- |
+| `` ctrl-` `` | Toggle terminal (quick) | `` <C-`> `` | `` ctrl+` `` | `` ctrl-` `` |
 | `space f t` | Toggle integrated terminal (project root) | `<leader>ft` | `space f t` | `space f t` |
 | `space f T` | Toggle integrated terminal (working directory) | `<leader>fT` | `space f T` | `space f T` |
 | `space t t` | Run test file | `<leader>tt` | `space t t` | — |

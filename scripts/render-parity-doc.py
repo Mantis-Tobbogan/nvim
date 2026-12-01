@@ -17,6 +17,9 @@ DOC = REPO / "docs" / "EDITOR-PARITY.md"
 def cell(value: str | None) -> str:
     if not value:
         return "—"
+    # a key containing a backtick (ctrl-`) breaks single-backtick code spans
+    if "`" in value:
+        return f"`` {value} ``"
     return f"`{value}`"
 
 
@@ -54,7 +57,7 @@ def main() -> int:
             if entry.get("conditional"):
                 nvim_cell += " (cond)"
             lines.append(
-                f"| `{entry['keys']}` | {entry['action']} | {nvim_cell} | "
+                f"| {cell(entry['keys'])} | {entry['action']} | {nvim_cell} | "
                 f"{vscode_cell} | {zed_cell} |"
             )
         lines.append("")

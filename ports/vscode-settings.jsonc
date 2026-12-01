@@ -9,16 +9,19 @@
 // ---------------------------------------------------------------------------
 {
   // =========================================================================
-  // THEME - Catppuccin Mocha, same as Neovim and Zed
+  // THEME - Catppuccin Macchiato (Neovim and Zed stay on Mocha)
   // =========================================================================
-  "workbench.colorTheme": "Catppuccin Mocha",
-  "workbench.preferredDarkColorTheme": "Catppuccin Mocha",
+  "workbench.colorTheme": "Catppuccin Macchiato",
+  "workbench.preferredDarkColorTheme": "Catppuccin Macchiato",
   "window.autoDetectColorScheme": false,
   "catppuccin.italicComments": true,
   "catppuccin.italicKeywords": true,
 
+  /* PITCH-BLACK GLASS OVERRIDES - disabled so the chosen theme is what you see.
+     Uncomment this whole block to restore the old pitch-black surfaces. */
+  /*
   "workbench.colorCustomizations": {
-    "[Catppuccin Mocha]": {
+    "[Catppuccin Macchiato]": {
       // Pitch-black surfaces (Neovim is transparent, Zed is near-black)
       "editor.background": "#000000",
       "sideBar.background": "#000000",
@@ -74,27 +77,29 @@
       "editorLineNumber.foreground": "#585b70",
       "editorLineNumber.activeForeground": "#cba6f7",
       "editorIndentGuide.background1": "#31324480",
-      "editorIndentGuide.activeBackground1": "#45475a",
-    },
+      "editorIndentGuide.activeBackground1": "#45475a"
+    }
   },
 
   "editor.tokenColorCustomizations": {
-    "[Catppuccin Mocha]": {
+    "[Catppuccin Macchiato]": {
       "comments": { "fontStyle": "italic" },
       "keywords": { "fontStyle": "italic" },
       "types": { "fontStyle": "italic" },
       "textMateRules": [
         {
           "scope": "keyword.control",
-          "settings": { "fontStyle": "bold" },
-        },
-      ],
-    },
+          "settings": { "fontStyle": "bold" }
+        }
+      ]
+    }
   },
 
   // =========================================================================
   // EDITOR - mirrors the Neovim / Zed feel
   // =========================================================================
+  */
+
   "editor.fontFamily": "CaskaydiaCove Nerd Font",
   "editor.fontSize": 14.5,
   "editor.fontWeight": "500",
@@ -129,7 +134,7 @@
   "editor.formatOnSaveMode": "file",
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit",
-    "source.fixAll.ruff": "explicit",
+    "source.fixAll.ruff": "explicit"
   },
 
   // =========================================================================
@@ -139,36 +144,36 @@
     "editor.insertSpaces": false,
     "editor.tabSize": 4,
     "editor.formatOnSave": true,
-    "editor.defaultFormatter": "golang.go",
+    "editor.defaultFormatter": "golang.go"
   },
   "[python]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 4,
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "charliermarsh.ruff",
-    "diffEditor.ignoreTrimWhitespace": false,
+    "diffEditor.ignoreTrimWhitespace": false
   },
   "[markdown]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true,
+    "editor.formatOnSave": true
   },
   "[yaml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[yml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
 
   // =========================================================================
@@ -186,7 +191,7 @@
   "extensions.autoUpdate": "off",
   "extensions.ignoreRecommendations": true,
   "extensions.experimental.affinity": {
-    "vscodevim.vim": 1,
+    "vscodevim.vim": 1
   },
   "telemetry.telemetryLevel": "off",
 
@@ -211,12 +216,12 @@
   // FILES
   // =========================================================================
   "files.associations": {
-    "*.conf": "plaintext",
+    "*.conf": "plaintext"
   },
   "files.watcherExclude": {
     "**/.bloop": true,
     "**/.metals": true,
-    "**/.ammonite": true,
+    "**/.ammonite": true
   },
   "files.trimTrailingWhitespace": false,
   "files.insertFinalNewline": true,
@@ -234,7 +239,7 @@
   "python.languageServer": "Pylance",
   "python.analysis.autoImportCompletions": true,
   "python.analysis.diagnosticSeverityOverrides": {
-    "reportShadowedImports": "none",
+    "reportShadowedImports": "none"
   },
   "interactiveWindow.executeWithShiftEnter": true,
   "jupyter.askForKernelRestart": false,
@@ -266,7 +271,7 @@
     { "tag": "DOUBT" },
     { "tag": "DOCS" },
     { "tag": "TEMP" },
-    { "tag": "IDEA" },
+    { "tag": "IDEA" }
   ],
   "todo-tree.regex.regex": "(//|#|<!--|;|/\\*|^|\\*)\\s*($TAGS)",
   "todo-tree.general.tags": [
@@ -279,7 +284,7 @@
     "[x]",
     "REVIEW",
     "NOTE",
-    "OPTIM",
+    "OPTIM"
   ],
   "todohighlight.defaultStyle": {},
 
@@ -290,7 +295,7 @@
     "*": false,
     "plaintext": false,
     "markdown": false,
-    "scminput": false,
+    "scminput": false
   },
 
   // =========================================================================
@@ -304,7 +309,7 @@
   "vim.handleKeys": {
     "<C-d>": true,
     "<C-s>": false,
-    "<C-z>": false,
+    "<C-z>": false
   },
 
   // --- GENERATED from keymaps.json - do not edit by hand -------------------
@@ -315,30 +320,30 @@ __VIM_NORMAL__
   "vim.visualModeKeyBindings": [
     {
       "before": ["<"],
-      "after": ["<", "g", "v"],
+      "after": ["<", "g", "v"]
     },
     {
       "before": [">"],
-      "after": [">", "g", "v"],
+      "after": [">", "g", "v"]
     },
     {
       "before": ["J"],
       "commands": [
         {
           "command": "editor.action.moveLinesDownAction",
-          "silent": true,
-        },
-      ],
+          "silent": true
+        }
+      ]
     },
     {
       "before": ["K"],
       "commands": [
         {
           "command": "editor.action.moveLinesUpAction",
-          "silent": true,
-        },
-      ],
-    },
-  ],
+          "silent": true
+        }
+      ]
+    }
+  ]
   // --- END GENERATED -------------------------------------------------------
 }

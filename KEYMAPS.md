@@ -24,6 +24,7 @@ in Neovim and Zed also shows these: press `<leader>` and wait, or `<leader>?`.
 | `<leader>E` | Toggle explorer / sidebar panel |
 | `<leader>ft` | Toggle integrated terminal (project root) |
 | `<leader>fT` | Toggle integrated terminal (working directory) |
+| ``<C-`>`` | Toggle terminal (quick), also from inside the terminal |
 
 ## Buffers & tabs
 
@@ -56,6 +57,7 @@ in Neovim and Zed also shows these: press `<leader>` and wait, or `<leader>?`.
 | `gy` | Go to type definition |
 | `K` | Hover documentation |
 | `gK` | Signature help |
+| `<C-S-i>` | Parameter hints while typing (insert mode, cursor inside parens) |
 | `<leader>ca` | Code action (quick fix) |
 | `<leader>cr` | Rename symbol |
 | `[[` / `]]` | Previous / next reference |
@@ -90,6 +92,7 @@ in Neovim and Zed also shows these: press `<leader>` and wait, or `<leader>?`.
 | Key | Action |
 | --- | --- |
 | `gcc` | Toggle comment on line |
+| `<C-/>` | Toggle comment (line in normal mode, selection in visual mode) |
 | `<leader>cf` | Format buffer |
 | `gsa` / `gsd` / `gsr` | Add / delete / replace surrounding pair |
 | `<C-a>` / `<C-x>` | Increment / decrement number under cursor |

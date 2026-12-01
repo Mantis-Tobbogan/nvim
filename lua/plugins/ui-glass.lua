@@ -79,14 +79,25 @@ local function bufferline_highlights()
 end
 
 return {
-  -- The actual fix for the reported bug: noice hard-codes `border.style = "none"`
-  -- for its hover view, and signature help uses the same view.
+  -- Noice owns hover rendering (gK), but NOT signature help anymore:
+  -- `lsp.signature.enabled = false` removes noice's auto-open-on-trigger hook
+  -- AND its hover-view rendering, which always bundles the full godoc into
+  -- the popup — a wall no placement fix can make non-intrusive. Auto
+  -- parameter hints are blink.cmp's one-line signature window instead
+  -- (see the blink block below). Hover (gK) stays on noice, pinned above
+  -- the cursor, wrapped, height-capped.
   {
     "folke/noice.nvim",
     opts = {
+      lsp = {
+        signature = { enabled = false },
+      },
       views = {
         hover = {
           border = { style = "rounded", padding = { 0, 2 } },
+          position = { row = -1 },
+          anchor = "SW",
+          size = { max_height = 14 },
           win_options = { winblend = 0, wrap = true, linebreak = true },
         },
       },
@@ -95,16 +106,34 @@ return {
 
   -- blink draws its own windows; make the borders explicit instead of relying
   -- on its `border = nil` fallback.
+  --
+  -- Signature help here is the VSCode/Zed-style parameter hint: ONE line with
+  -- the active argument highlighted, auto-shown on "(" and "," by blink's
+  -- trigger system. Placement is deterministic:
+  --   menu        -> always BELOW the cursor ({ "s" })
+  --   signature   -> always ABOVE the cursor ({ "n" }; blink also pins it
+  --                  opposite the menu when both are visible)
+  -- so neither window can ever sit on the line you're typing on.
   {
     "saghen/blink.cmp",
     opts = {
       completion = {
-        menu = { border = "rounded", winblend = 0 },
+        menu = {
+          border = "rounded",
+          winblend = 0,
+          direction_priority = { "s" },
+        },
         documentation = { window = { border = "rounded", winblend = 0 } },
       },
       signature = {
-        enabled = false,
-        window = { border = "rounded", winblend = 0 },
+        enabled = true,
+        window = {
+          border = "rounded",
+          winblend = 0,
+          direction_priority = { "n" },
+          -- no documentation block: the godoc wall is what made the popup
+          -- intrusive (that was noice's doing; blink keeps it off by default)
+        },
       },
     },
   },
