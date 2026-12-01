@@ -27,6 +27,9 @@ return {
         ["<C-S-I>"] = { "show_signature", "hide_signature" },
       },
       completion = {
+        -- nothing auto-enters the buffer while you type: the menu never
+        -- preselects and selecting never inserts until you accept
+        list = { selection = { preselect = false, auto_insert = false } },
         ghost_text = { enabled = false },
       },
     },

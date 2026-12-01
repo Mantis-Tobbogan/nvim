@@ -17,6 +17,16 @@
   "catppuccin.italicComments": true,
   "catppuccin.italicKeywords": true,
 
+  // GO - gopls parity with Neovim: no parameter auto-entry on completion
+  "gopls": {
+    "usePlaceholders": false,
+    "completeFunctionCalls": false,
+    "hints": {
+      "parameterNames": false,
+      "functionTypeParameters": false
+    }
+  },
+
   /* PITCH-BLACK GLASS OVERRIDES - disabled so the chosen theme is what you see.
      Uncomment this whole block to restore the old pitch-black surfaces. */
   /*

@@ -332,6 +332,8 @@
         "arguments": []
       },
       "settings": {
+        "usePlaceholders": false,
+        "completeFunctionCalls": false,
         "hints": {
           "assignVariableTypes": false,
           "compositeLiteralFields": false,
