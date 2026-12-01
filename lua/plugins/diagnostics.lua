@@ -1,61 +1,22 @@
 -- Readability-focused diagnostics.
 --
---   * curly underlines (like VSCode/Zed) so problems are visible while reading
---   * clean Nerd Font signs
---   * no inline virtual text, to keep code uncluttered
---   * current-line diagnostic messages drawn as virtual lines below the line
---     (IDE-style), word-wrapped to the window width because Neovim never
---     wraps virtual lines by itself
+--   * curly underlines (like VSCode/Zed) mark WHERE problems are while
+--     reading, and gutter signs count them — presence only, nothing more
+--   * NO automatic message display of any kind: not inline, not as virtual
+--     lines under the line. While you are typing (incomplete calls, half-
+--     written expressions) gopls flags errors immediately, and auto-shown
+--     messages under the cursor were constantly interrupting
+--   * the message itself is on demand: <C-W>d (native) opens the diagnostic
+--     float for the cursor line; it word-wraps inside the float by itself
+--   * `[d` / `]d` jump between diagnostics without showing anything
+--
+-- The gutter uses TWO sign columns (vim.opt.signcolumn = "yes:2"): gitsigns
+-- and vim.diagnostic both place signs, and in a single column the git hunk
+-- sign displaces the error sign on lines you have edited — errors would
+-- vanish exactly where you are working. Two slots keep both visible, and
+-- the diagnostic sign priority sits above gitsigns (default 6).
+vim.opt.signcolumn = "yes:2"
 
--- Virtual lines are extmarks and Neovim does not wrap them: a long message
--- renders as one line that gets cut off at the window edge. The renderer
--- *does* split a formatted message on newlines into proper continuation
--- lines (with tree connectors), so word-wrap here to make long gopls /
--- pyright / tsserver messages readable.
-local function wrap_diagnostic_message(diagnostic)
-  local msg = diagnostic.message or ""
-  if msg:find("^%s*$") then
-    return msg
-  end
-
-  -- Reserve room for the "\u2514\u2500\u2500\u2500\u2500 " connector drawn at the
-  -- diagnostic's column, with a floor so narrow windows stay usable.
-  local avail = vim.api.nvim_win_get_width(0) - (diagnostic.col or 0) - 10
-  if avail < 24 then
-    avail = 24
-  end
-  if vim.fn.strdisplaywidth(msg) <= avail then
-    return msg
-  end
-
-  local lines = {}
-  for para in msg:gmatch("[^\n]+") do
-    local line = ""
-    for word in para:gmatch("%S+") do
-      -- hard-break single tokens longer than a line (URLs, hashes)
-      while vim.fn.strdisplaywidth(word) > avail do
-        if line ~= "" then
-          table.insert(lines, line)
-          line = ""
-        end
-        table.insert(lines, vim.fn.strcharpart(word, 0, avail))
-        word = vim.fn.strcharpart(word, avail)
-      end
-      if line == "" then
-        line = word
-      elseif vim.fn.strdisplaywidth(line) + 1 + vim.fn.strdisplaywidth(word) <= avail then
-        line = line .. " " .. word
-      else
-        table.insert(lines, line)
-        line = word
-      end
-    end
-    if line ~= "" then
-      table.insert(lines, line)
-    end
-  end
-  return table.concat(lines, "\n")
-end
 return {
   -- Disable snacks notifier and dashboard
   {
@@ -70,26 +31,30 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       diagnostics = {
-        -- No inline text for every diagnostic, but show the message for the
-        -- current line only (IDE-style, unobtrusive).
+        -- No message display at all — presence via underline + signs only.
+        -- Read the message on demand with <C-W>d (diagnostic float).
         virtual_text = false,
-        virtual_lines = { current_line = true, format = wrap_diagnostic_message },
+        virtual_lines = false,
         -- Underline problems (curly) instead of hiding them entirely
         underline = { severity = { min = vim.diagnostic.severity.HINT } },
-        -- Clean Nerd Font icons in the gutter
+        -- Clean Nerd Font icons in the gutter; priority above gitsigns (6)
+        -- Written as unicode escapes: literal glyphs were lost to an
+        -- encoding issue and the signs rendered as blank space, making the
+        -- gutter look like it "doesn't show errors"
         signs = {
+          priority = 20,
           text = {
-            [vim.diagnostic.severity.ERROR] = " ",
-            [vim.diagnostic.severity.WARN] = " ",
-            [vim.diagnostic.severity.INFO] = " ",
-            [vim.diagnostic.severity.HINT] = " ",
+            [vim.diagnostic.severity.ERROR] = "\u{f05c}", -- 󰅚
+            [vim.diagnostic.severity.WARN] = "\u{f071}", -- 󰀪
+            [vim.diagnostic.severity.INFO] = "\u{f05a}", -- 󰋼
+            [vim.diagnostic.severity.HINT] = "\u{f059}", -- 󰌵
           },
         },
         -- Don't update diagnostics while typing
         update_in_insert = false,
         -- Sort by severity
         severity_sort = true,
-        -- Float window when you manually trigger diagnostics
+        -- Float when you ask for it (<C-W>d / vim.diagnostic.open_float)
         float = {
           enabled = true,
           focusable = true,
@@ -99,7 +64,7 @@ return {
           header = "",
           prefix = "",
         },
-        -- Don't show float when jumping to diagnostics
+        -- Don't show float when jumping between diagnostics
         jump = { float = false },
       },
     },
