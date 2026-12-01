@@ -157,6 +157,8 @@ editors, but they are worth knowing:
 | `<leader>du` | Toggle the DAP UI |
 | `<leader>de` | Evaluate the expression under the cursor |
 | `<leader>um` | Toggle in-buffer Markdown rendering |
+| `<leader>mr` | Markdown reading mode (centered, wrapped, rendered) |
+| `<leader>mh` | Jump to a Markdown heading |
 | `<leader>uu` | Undo tree |
 | `<leader>uz` | Zen mode |
 | `:Theme [name]` | List / switch the colorscheme at runtime |
