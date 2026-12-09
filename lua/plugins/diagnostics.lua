@@ -30,6 +30,9 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      -- Kill inline parameter/type hints (tsserver et al.); manual via
+      -- vim.lsp.inlay_hint.enable() if ever wanted.
+      inlay_hints = { enabled = false },
       diagnostics = {
         -- No message display at all — presence via underline + signs only.
         -- Read the message on demand with <C-W>d (diagnostic float).

@@ -108,8 +108,8 @@ return {
   -- on its `border = nil` fallback.
   --
   -- Signature help here is the VSCode/Zed-style parameter hint: ONE line with
-  -- the active argument highlighted, auto-shown on "(" and "," by blink's
-  -- trigger system. Placement is deterministic:
+  -- the active argument highlighted. MANUAL only (<C-k>/<C-S-i>; see
+  -- blink.lua) — blink's auto triggers are all off. Placement is deterministic:
   --   menu        -> always BELOW the cursor ({ "s" })
   --   signature   -> always ABOVE the cursor ({ "n" }; blink also pins it
   --                  opposite the menu when both are visible)
